@@ -1,0 +1,41 @@
+@model Plan
+@{
+    ViewData["Title"] = "Edit Plan";
+    ViewData["PageName"] = "Edit Plan";
+}
+<main class="content">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Edit Plan</h1>
+            <p class="page-sub">Update the selected active plan</p>
+        </div>
+        <a class="btn-r btn-outline-r" asp-action="Index">Back to Plans</a>
+    </div>
+
+    <div class="card-r card-pad" style="max-width:720px">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="callout danger" style="margin-bottom:16px"></div>
+
+            <div class="form-row">
+                <label asp-for="Name">Plan Name</label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
+            <div class="form-row">
+                <label asp-for="Price">Price (EGP)</label>
+                <input asp-for="Price" class="form-control" type="number" min="0" step="1" required />
+            </div>
+            <div class="form-row">
+                <label asp-for="DurationDays">Duration (Days)</label>
+                <input asp-for="DurationDays" class="form-control" type="number" min="1" required />
+            </div>
+            <div class="form-row">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-r btn-primary-r">Save Changes</button>
+            <a asp-action="Index" class="btn-r btn-outline-r">Cancel</a>
+        </form>
+    </div>
+</main>

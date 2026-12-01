@@ -1,0 +1,64 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    // Hena ba3mel variables ha5odhom fel saf7a
+    string pageTitle = "Route Academy";
+    int age = 22;
+    List<int> numbers = new List<int>() { 1, 2, 3, 4, 5 };
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@pageTitle</title>
+</head>
+<body>
+    <!-- Hena HTML 3ady -->
+    <h1>Welcome to Route</h1>
+
+    <!-- Hena ba3red values men el variables -->
+    <h2>@pageTitle</h2>
+    <p>Age: @age</p>
+
+    <!-- Hena el expression el sree7a bet7seb age + 1 -->
+    <p>Wrong: @age + 1</p>
+    <p>Right: @(age + 1)</p>
+
+    <!-- Hena bashof law el age 18 aw aktar -->
+    @if (age >= 18)
+    {
+        <p>You are an adult.</p>
+    }
+    else
+    {
+        <p>You are under 18.</p>
+    }
+
+    <!-- Hena ba3red kol ra2m fel list -->
+    <ul>
+        @foreach (int n in numbers)
+        {
+            <li>Number: @n</li>
+        }
+    </ul>
+
+    <!-- Hena baestakhdem Tag Helpers 3ashan a3mel links -->
+    <h3>Tag Helpers</h3>
+    <a asp-controller="Home" asp-action="Index">Home</a>
+    <a asp-controller="Plans" asp-action="Edit" asp-route-id="1">Edit Plan 1</a>
+
+    <!-- Hena ba3red content 7asab el environment -->
+    <environment include="Development">
+        <p>Running in Development</p>
+    </environment>
+
+    <environment exclude="Development">
+        <p>Running in Production</p>
+    </environment>
+
+    <!-- El HTML comment beyeban fel page source -->
+    <!-- This comment appears in the page source. -->
+
+    @* El Razor comment mesh beyeban fel browser *@
+</body>
+</html>
