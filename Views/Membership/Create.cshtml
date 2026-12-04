@@ -1,0 +1,48 @@
+﻿@model CreateMembershipViewModel
+
+@{
+    ViewData["Title"] = "New membership";
+    ViewData["PageName"] = "Memberships";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">New membership</h1>
+        <p class="page-sub">Choose a member, a plan, and a start date.</p>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="MemberId">Member</label>
+                <select asp-for="MemberId" asp-items="Model.Members" class="input-r">
+                    <option value="">Choose a member</option>
+                </select>
+                <span asp-validation-for="MemberId" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="PlanId">Plan</label>
+                <select asp-for="PlanId" asp-items="Model.Plans" class="input-r">
+                    <option value="">Choose a plan</option>
+                </select>
+                <span asp-validation-for="PlanId" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="StartDate">Start date</label>
+                <input asp-for="StartDate" type="date" class="input-r" />
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r">Create membership</button>
+    </div>
+</form>
